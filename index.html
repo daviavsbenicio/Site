@@ -268,23 +268,13 @@ blockquote{margin:0 0 40px;font:italic 400 clamp(28px,3.2vw,42px)/1.22 var(--ser
 /* ---------- contact ---------- */
 .contact{position:relative;overflow:hidden;isolation:isolate;background:var(--night);color:var(--stone);padding-block:clamp(110px,14vw,200px);padding-left:var(--gl);padding-right:var(--gr)}
 .c-art{position:absolute;z-index:0;left:clamp(-140px,-6vw,0px);bottom:0;height:100%;width:auto;aspect-ratio:800/760;max-width:none;pointer-events:none}
-.c-glow{opacity:.5;transition:opacity 1.2s var(--out)}
-.contact:has(.mail-row:hover) .c-glow,.contact:has(.mail-row:focus-within) .c-glow{opacity:1}
+.c-glow{opacity:.5}
 .c-door{animation:breathe 7s ease-in-out infinite}
 .contact .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px 80px;align-items:end}
 .contact .kicker{color:var(--ember)}
 .contact h2{font-size:clamp(52px,8.4vw,128px);line-height:.95;letter-spacing:-.015em}
 .c-side{display:grid;gap:0}
 .c-side>p:first-child{color:var(--stone2);max-width:40ch}
-.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
-.mail{font:400 clamp(24px,2.6vw,34px)/1.2 var(--serif);color:var(--stone);text-decoration:none;background:linear-gradient(var(--ember),var(--ember)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--out);padding-bottom:2px;overflow-wrap:anywhere}
-.mail:hover{background-size:100% 1px}
-.copy{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--nline);background:transparent;color:var(--stone);font:400 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .5s var(--out),border-color .4s,background-color .4s}
-.copy:hover{border-color:var(--ember);background:rgba(217,168,104,.1)}
-.copy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.copy .ok{display:none}
-.copy.done .ok{display:block}.copy.done .cp{display:none}
-.status{min-height:1.6em;margin-top:10px;font-size:14px;color:var(--ember)}
 .clock{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:22px;border-top:1px solid var(--nline);font-size:14px;color:var(--stone3);font-variant-numeric:tabular-nums}
 .clock i{width:7px;height:7px;border-radius:50%;background:var(--ember);flex:none;box-shadow:0 0 0 0 rgba(217,168,104,.5);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,168,104,.5)}70%,100%{box-shadow:0 0 0 10px rgba(217,168,104,0)}}
@@ -394,7 +384,7 @@ blockquote{margin:0 0 40px;font:italic 400 clamp(28px,3.2vw,42px)/1.22 var(--ser
    <a href="#studio" style="--i:3" data-i18n="n4">Studio</a>
    <a href="#contact" style="--i:4" data-i18n="n5">Contact</a>
   </nav>
-  <div class="sheet-foot"><span>contato@aurelian.com.br</span><span data-i18n="f3d">Portuguese and English</span></div>
+  <div class="sheet-foot"><span data-i18n="f3d">Portuguese and English</span></div>
  </div>
 </div>
 
@@ -663,15 +653,6 @@ blockquote{margin:0 0 40px;font:italic 400 clamp(28px,3.2vw,42px)/1.22 var(--ser
   </div>
   <div class="c-side">
    <p data-i18n="c_p">Write with a sketch, a rule or a single line. Every message is read by the founder and answered in Portuguese or English.</p>
-   <div class="mail-row">
-    <a class="mail" id="mail" href="mailto:contato@aurelian.com.br">contato@aurelian.com.br</a>
-    <button class="copy" id="copyBtn" type="button" data-magnetic>
-     <svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
-     <svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>
-     <span data-i18n="copy">Copy address</span>
-    </button>
-   </div>
-   <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
    <p class="clock"><i aria-hidden="true"></i><span id="clock">Brasília time, UTC−3.</span></p>
   </div>
  </div>
@@ -753,12 +734,11 @@ const PT = {
   k5: 'Contato',
   c_h2: 'Tem um mundo <em>em mente?</em>',
   c_p: 'Escreva com um esboço, uma regra ou uma única linha. Cada mensagem é lida por quem fundou a casa e respondida em português ou inglês.',
-  copy: 'Copiar endereço',
   top: 'Voltar ao topo', rights: 'Todos os direitos reservados.'
 };
 const UI = {
-  en: { menu: 'Menu', close: 'Close', copied: 'Address copied.', copyFail: 'Select the address above to copy it.', clock: t => `It is ${t} in Brazil.` },
-  pt: { menu: 'Menu', close: 'Fechar', copied: 'Endereço copiado.', copyFail: 'Selecione o endereço acima para copiá-lo.', clock: t => `Agora são ${t} no Brasil.` }
+  en: { menu: 'Menu', close: 'Close', clock: t => `It is ${t} in Brazil.` },
+  pt: { menu: 'Menu', close: 'Fechar', clock: t => `Agora são ${t} no Brasil.` }
 };
 const EN = {};
 $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in EN)) EN[k] = el.innerHTML; });
@@ -1008,22 +988,6 @@ if (fine) $$('.disc-card').forEach(c => c.addEventListener('pointermove', e => {
   const r = c.getBoundingClientRect();
   c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }));
-
-/* ---------- copy address ---------- */
-const copyBtn = $('#copyBtn'), mail = $('#mail'), status = $('#copyStatus');
-let copyT;
-copyBtn.addEventListener('click', () => {
-  const ok = () => {
-    status.textContent = UI[lang].copied; copyBtn.classList.add('done');
-    clearTimeout(copyT); copyT = setTimeout(() => { copyBtn.classList.remove('done'); status.textContent = ''; }, 2800);
-  };
-  const fail = () => {
-    const r = document.createRange(); r.selectNodeContents(mail);
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    status.textContent = UI[lang].copyFail;
-  };
-  try { navigator.clipboard.writeText(mail.textContent.trim()).then(ok, fail); } catch (e) { fail(); }
-});
 
 /* ---------- shooting star, now and then ---------- */
 function shoot() {
