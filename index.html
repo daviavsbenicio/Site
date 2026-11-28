@@ -172,6 +172,10 @@ em.u{position:relative;white-space:nowrap}
 .uline path{vector-effect:non-scaling-stroke}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;color:var(--soft);font-size:18px}
 .cols p:first-child::first-letter{font:500 66px/.8 var(--serif);float:left;margin:9px 12px 0 0;color:var(--ink)}
+.epigraph{margin:clamp(72px,9vw,120px) 0 0;padding-top:clamp(52px,6vw,80px);border-top:1px solid var(--line);text-align:center}
+.epigraph blockquote{margin:0 auto 26px;max-width:24ch;font-size:clamp(30px,3.8vw,50px);color:var(--ink)}
+.epigraph figcaption{display:inline-flex;align-items:center;gap:14px;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.epigraph figcaption::before,.epigraph figcaption::after{content:"";width:34px;height:1px;background:currentColor;flex:none}
 .k{opacity:.24;transition:opacity .7s var(--out)}
 .k.on{opacity:1}
 
@@ -455,6 +459,10 @@ blockquote{margin:0 0 40px;font:italic 400 clamp(28px,3.2vw,42px)/1.22 var(--ser
    <p data-i18n="m_p1" data-ink>Aurelian makes digital work with the patience of a craft house. A game, a film for the feed, a website: each one starts as a sketch, a rule, a first line of code, and is shaped slowly until it holds together on its own.</p>
    <p data-i18n="m_p2" data-ink>We would rather build slowly and well than quickly and often. Nothing leaves the studio until it is something we would want to play, watch or use ourselves, and nothing is finished the day it launches.</p>
   </div>
+  <figure class="epigraph">
+   <blockquote data-i18n="lq" data-ink>“Simplicity is the ultimate sophistication.”</blockquote>
+   <figcaption class="rise">Leonardo da Vinci</figcaption>
+  </figure>
  </div>
 </section>
 
@@ -707,6 +715,7 @@ const PT = {
   m_h2: 'Cada mundo começa com uma <em class="u">única linha{U}</em>.',
   m_p1: 'A Aurelian faz trabalho digital com a paciência de uma casa de ofício. Um jogo, um filme para o feed, um site: cada um começa como um esboço, uma regra, uma primeira linha de código, e é moldado devagar até se sustentar sozinho.',
   m_p2: 'Preferimos construir devagar e bem a construir rápido e muito. Nada sai do estúdio antes de ser algo que nós mesmos gostaríamos de jogar, assistir ou usar, e nada está pronto no dia em que é lançado.',
+  lq: '“A simplicidade é o último grau de sofisticação.”',
   k2: 'Disciplinas',
   d_h2: 'Três disciplinas, <em>uma só mão</em>.',
   d_p: 'A casa trabalha entre jogo, imagem e estrutura. Cada disciplina afia as outras, para que um mundo possa ser construído, mostrado e mantido pelas mesmas pessoas.',
